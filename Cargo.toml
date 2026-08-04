@@ -7,8 +7,8 @@ edition = "2024"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-aviutl2 = "0.39.0"
-aviutl2-eframe = "0.39.0"
+aviutl2 = "0.42.0"
+aviutl2-eframe = "0.42.0"
 dedent = "0.1.1"
 include_dir = "0.7.4"
 lazy-regex = "3.5.1"
@@ -16,7 +16,8 @@ native-dialog = "0.9.6"
 regex = "1.12.3"
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = "1.0.149"
-strum = { version = "0.27.2", features = ["derive"] }
+strum = { version = "0.28.0", features = ["derive"] }
+xxhash-rust = { version = "0.8.18", features = ["std", "const_xxh3"] }
 
 [dev-dependencies]
 insta = "1.46.3"

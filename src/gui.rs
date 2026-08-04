@@ -23,8 +23,15 @@ pub(crate) struct TintedAviutl2App {
     search_query: String,
     version: String,
     handle: AviUtl2EframeHandle,
-    current_theme: Option<(crate::theme::Theme, crate::theme::BaseTemplate)>,
+    current_theme: Option<CurrentThemeInfo>,
     selected_template: crate::theme::BaseTemplate,
+}
+
+#[derive(Clone, PartialEq, Eq)]
+pub(crate) struct CurrentThemeInfo {
+    pub(crate) template_hash: Option<u64>,
+    pub(crate) theme: crate::theme::Theme,
+    pub(crate) base_template: crate::theme::BaseTemplate,
 }
 
 impl TintedAviutl2App {
@@ -44,6 +51,14 @@ impl TintedAviutl2App {
 
         cc.egui_ctx.all_styles_mut(|style| {
             style.visuals = aviutl2_eframe::aviutl2_visuals();
+            let warn_color = aviutl2::config::get_color_code("LogWarn").unwrap().unwrap();
+            style.visuals.warn_fg_color =
+                egui::Color32::from_rgb(warn_color.0, warn_color.1, warn_color.2);
+            let error_color = aviutl2::config::get_color_code("LogError")
+                .unwrap()
+                .unwrap();
+            style.visuals.error_fg_color =
+                egui::Color32::from_rgb(error_color.0, error_color.1, error_color.2);
         });
         cc.egui_ctx.set_fonts(fonts);
 
@@ -56,8 +71,8 @@ impl TintedAviutl2App {
             handle,
             selected_template: current_theme
                 .as_ref()
-                .map_or(crate::theme::BaseTemplate::Original, |(_, template)| {
-                    *template
+                .map_or(crate::theme::BaseTemplate::Original, |info| {
+                    info.base_template
                 }),
             current_theme,
         }
@@ -108,12 +123,22 @@ impl TintedAviutl2App {
                 ui.label(format!(
                     "{} {}",
                     tr("現在のテーマ:"),
-                    match current_theme.1 {
+                    match current_theme.base_template {
                         crate::theme::BaseTemplate::Original => tr("Original"),
                         crate::theme::BaseTemplate::Rainbow => tr("Rainbow"),
                     }
                 ));
-                self.render_theme_card(ui, &current_theme.0);
+                if current_theme.template_hash != Some(crate::theme::TEMPLATE_HASH)
+                    || current_theme.base_template != self.selected_template
+                {
+                    ui.label(
+                        egui::RichText::new(
+                            tr("テーマが更新されています。テーマ名をクリックするとテーマを反映します。")
+                        )
+                        .color(ui.visuals().warn_fg_color)
+                    );
+                }
+                self.render_theme_card(ui, &current_theme.theme);
                 ui.add_space(16.0);
             }
             ui.horizontal(|ui| {
@@ -200,7 +225,7 @@ impl TintedAviutl2App {
             .show(ui.ctx(), |ui| {
                 let version_label = tr("バージョン: {version}");
                 ui.label(version_label.replace("{version}", &self.version));
-                ui.label(tr("Tinted ThemesのAviUtl2移植版。"));
+                ui.label(tr("Tinted ThemingのAviUtl2移植版。"));
                 ui.add_space(8.0);
                 ui.label(tr("開発者:"));
                 ui.hyperlink_to("Nanashi.", "https://sevenc7c.com");
@@ -335,7 +360,7 @@ impl TintedAviutl2App {
         Ok(())
     }
 
-    fn detect_current_theme() -> Option<(crate::theme::Theme, crate::theme::BaseTemplate)> {
+    fn detect_current_theme() -> Option<CurrentThemeInfo> {
         let data_dir = aviutl2::config::app_data_path();
         let style_conf_path = data_dir.join("style.conf");
         let existing_style_conf = if style_conf_path.try_exists().ok()? {
@@ -343,6 +368,13 @@ impl TintedAviutl2App {
         } else {
             return None;
         };
+        let template_hash =
+            lazy_regex::lazy_regex!(r"; -- tinted-aviutl2-scheme-template-hash: (\d+);");
+
+        let template_hash = template_hash
+            .captures(&existing_style_conf)
+            .and_then(|caps| caps.get(1))
+            .and_then(|m| m.as_str().parse::<u64>().ok());
 
         let slug = lazy_regex::lazy_regex!(r"; -- tinted-aviutl2-scheme-slug: (.+);");
         let template = lazy_regex::lazy_regex!(r"; -- tinted-aviutl2-base-template: (.+);");
@@ -357,7 +389,11 @@ impl TintedAviutl2App {
                 .iter()
                 .find(|t| t.slug == slug)?
                 .clone();
-            return Some((theme, base_template));
+            return Some(CurrentThemeInfo {
+                template_hash,
+                theme,
+                base_template,
+            });
         }
 
         None

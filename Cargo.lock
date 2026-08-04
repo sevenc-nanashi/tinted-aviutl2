@@ -147,9 +147,9 @@ checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "aviutl2"
-version = "0.39.0"
+version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "589b13dd274e4f853cc68ebad9aa0bf1f90452befb68afce6e23ba84aa5434fc"
+checksum = "c55235b8abd454b2d4f49406a0cb16ef9d0557993e47fad78628227bb61ec449"
 dependencies = [
  "anyhow",
  "aviutl2-alias",
@@ -175,9 +175,9 @@ dependencies = [
 
 [[package]]
 name = "aviutl2-alias"
-version = "0.39.0"
+version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "31c8726566dffcc32a4b0768c6a7b3ee3a82f9098439fa8cf788f5acf2ab5ff6"
+checksum = "e47f576ed6c22539345cd229697938bd62c806ac30934ed1340fecfbed8c81d4"
 dependencies = [
  "duplicate",
  "indexmap",
@@ -186,9 +186,9 @@ dependencies = [
 
 [[package]]
 name = "aviutl2-eframe"
-version = "0.39.0"
+version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b5b622e252726bb05fea1e5f0e4961fc6f3d1b0b8491eab71ac9149ad2f30433"
+checksum = "6e85ddce4893dd7893910889d84d0b967d5cc67172bc0708c96889fb378e3801"
 dependencies = [
  "anyhow",
  "aviutl2",
@@ -200,24 +200,24 @@ dependencies = [
 
 [[package]]
 name = "aviutl2-macros"
-version = "0.39.0"
+version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e61f6a23c584f454dfa8e14960f121c0898b1db751723f02dad2fc833c8ee853"
+checksum = "03958abc3ad9388466cbb9e10ebb2200f360e17e99c7f15b757f4ddbf1d85739"
 dependencies = [
  "decimal-rs",
  "either",
  "itertools 0.15.0",
  "proc-macro2",
  "quote",
- "strum 0.28.0",
+ "strum",
  "syn",
 ]
 
 [[package]]
 name = "aviutl2-sys"
-version = "0.39.0"
+version = "0.42.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "753918e16298af7f670bb932d4f8d72f1f60075cf55b87ad1b3f81c415f3083e"
+checksum = "7918b748647918fa7ad75e6ee2c05076a4ff4fcf57a3d24eab19a1185bb96d21"
 dependencies = [
  "windows-sys 0.61.2",
 ]
@@ -2688,32 +2688,11 @@ checksum = "6637bab7722d379c8b41ba849228d680cc12d0a45ba1fa2b48f2a30577a06731"
 
 [[package]]
 name = "strum"
-version = "0.27.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "af23d6f6c1a224baef9d3f61e287d2761385a5b88fdab4eb4c6f11aeb54c4bcf"
-dependencies = [
- "strum_macros 0.27.2",
-]
-
-[[package]]
-name = "strum"
 version = "0.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
 dependencies = [
- "strum_macros 0.28.0",
-]
-
-[[package]]
-name = "strum_macros"
-version = "0.27.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7695ce3845ea4b33927c055a39dc438a45b059f7c1b3d91d38d10355fb8cbca7"
-dependencies = [
- "heck",
- "proc-macro2",
- "quote",
- "syn",
+ "strum_macros",
 ]
 
 [[package]]
@@ -2840,7 +2819,8 @@ dependencies = [
  "regex",
  "serde",
  "serde_json",
- "strum 0.27.2",
+ "strum",
+ "xxhash-rust",
 ]
 
 [[package]]
@@ -3815,6 +3795,12 @@ name = "xml-rs"
 version = "0.8.28"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3ae8337f8a065cfc972643663ea4279e04e7256de865aa66fe25cec5fb912d3f"
+
+[[package]]
+name = "xxhash-rust"
+version = "0.8.18"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aee1b19627c7c60102ab80d3a9cbe18de90bfe03bfa6c3715447681f0e8c8af6"
 
 [[package]]
 name = "yoke"

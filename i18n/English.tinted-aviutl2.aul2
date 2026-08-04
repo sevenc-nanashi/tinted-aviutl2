@@ -2,6 +2,7 @@
 Tinted AviUtl2=Tinted AviUtl2
 プラグイン情報=Plugin Information
 現在のテーマ:=Current Theme:
+テーマが更新されています。テーマ名をクリックするとテーマを反映します。=The theme has been updated. Click the theme name to apply it.
 Original=Original
 Rainbow=Rainbow
 配色:=Color Scheme:
@@ -11,7 +12,7 @@ Rainbow=Rainbow
 テーマ名または作者名で検索=Search by theme name or author
 一致するテーマがありません=No matching themes found
 バージョン: {version}=Version: {version}
-Tinted ThemesのAviUtl2移植版。=Tinted Themes ported to AviUtl2.
+Tinted ThemingのAviUtl2移植版。=Tinted Theming ported to AviUtl2.
 開発者:=Developer:
 ソースコード:=Source Code:
 このテーマを適用しますか？=Do you want to apply this theme?

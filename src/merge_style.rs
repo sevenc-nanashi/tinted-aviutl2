@@ -11,6 +11,11 @@ pub fn merge_style(original: &str, new_style: &str) -> String {
             in_inserted_style_section = true;
             result.push_str(START_MARKER);
             result.push('\n');
+            result.push_str(&format!(
+                "; -- tinted-aviutl2-scheme-template-hash: {};",
+                crate::theme::TEMPLATE_HASH
+            ));
+            result.push('\n');
             result.push_str(new_style);
             result.push('\n');
         } else if line.trim() == END_MARKER {

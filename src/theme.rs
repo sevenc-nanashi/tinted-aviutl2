@@ -1,3 +1,6 @@
+pub static TEMPLATE_HASH: u64 =
+    xxhash_rust::const_xxh3::xxh3_64(include_bytes!("../templates/base.mustache"));
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum ThemeVariant {
