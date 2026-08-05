@@ -2807,7 +2807,7 @@ dependencies = [
 
 [[package]]
 name = "tinted-aviutl2"
-version = "0.3.1"
+version = "0.3.2"
 dependencies = [
  "aviutl2",
  "aviutl2-eframe",
