@@ -35,13 +35,13 @@
 
 1. [Releases](https://github.com/sevenc-nanashi/tinted-aviutl2/releases/latest)から`tinted-aviutl2-v[バージョン].au2pkg.zip`をダウンロードします。
 2. ダウンロードしたzipファイルをAviUtl2のプレビューウィンドウにドラッグ＆ドロップしてインストールします。
-3. 「表示」->「Tinted AviUtl2」からテーマを選択して適用します。
+3. 「設定」->「Tinted AviUtl2」からテーマを選択して適用します。
 
 #### AviUtl2 カタログを使う
 
 1. [ここ](https://aviutl2-catalog-badge.sevenc7c.workers.dev/package/sevenc-nanashi.tinted-aviutl2)からAviUtl2 カタログを開きます。
 2. 「インストール」ボタンをクリックしてマネージャーをインストールします。
-3. 「表示」->「Tinted AviUtl2」からテーマを選択して適用します。
+3. 「設定」->「Tinted AviUtl2」からテーマを選択して適用します。
 
 ### 手動でテーマを適用する
 

@@ -1,5 +1,5 @@
 use aviutl2::config::translate as tr;
-use aviutl2_eframe::{AviUtl2EframeHandle, eframe, egui};
+use aviutl2_eframe::{eframe, egui};
 use std::{io::Write, str::FromStr};
 
 fn color_from_theme(hex: &str, fallback: egui::Color32) -> egui::Color32 {
@@ -22,7 +22,6 @@ pub(crate) struct TintedAviutl2App {
     suppress_info_close_once: bool,
     search_query: String,
     version: String,
-    handle: AviUtl2EframeHandle,
     current_theme: Option<CurrentThemeInfo>,
     selected_template: crate::theme::BaseTemplate,
 }
@@ -35,7 +34,7 @@ pub(crate) struct CurrentThemeInfo {
 }
 
 impl TintedAviutl2App {
-    pub(crate) fn new(cc: &eframe::CreationContext<'_>, handle: AviUtl2EframeHandle) -> Self {
+    pub(crate) fn new(cc: &eframe::CreationContext<'_>) -> Self {
         let mut fonts = egui::FontDefinitions::default();
         fonts.font_data.insert(
             "M+ 1p".to_owned(),
@@ -68,7 +67,6 @@ impl TintedAviutl2App {
             suppress_info_close_once: false,
             search_query: String::new(),
             version: env!("CARGO_PKG_VERSION").to_string(),
-            handle,
             selected_template: current_theme
                 .as_ref()
                 .map_or(crate::theme::BaseTemplate::Original, |info| {
@@ -80,6 +78,13 @@ impl TintedAviutl2App {
 }
 
 impl eframe::App for TintedAviutl2App {
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        if ctx.input(|i| i.viewport().close_requested()) {
+            ctx.send_viewport_cmd(egui::ViewportCommand::CancelClose);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Visible(false));
+        }
+    }
+
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         self.render_toolbar(ui);
         self.render_main_panel(ui);
@@ -91,12 +96,7 @@ impl TintedAviutl2App {
     fn render_toolbar(&mut self, ui: &mut egui::Ui) {
         egui::Panel::top("toolbar").show(ui, |ui| {
             ui.horizontal(|ui| {
-                let clicked = ui
-                    .heading("Tinted AviUtl2 Themes")
-                    .interact(egui::Sense::click());
-                if clicked.secondary_clicked() {
-                    let _ = self.handle.show_context_menu();
-                }
+                ui.heading("Tinted AviUtl2 Themes");
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     let resp = ui
                         .add_sized(

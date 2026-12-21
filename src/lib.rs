@@ -12,8 +12,8 @@ struct TintedAviutl2 {
 
 impl aviutl2::generic::GenericPlugin for TintedAviutl2 {
     fn new(_info: aviutl2::AviUtl2Info) -> aviutl2::AnyResult<Self> {
-        let window = aviutl2_eframe::EframeWindow::new("TintedAviutl2", move |cc, handle| {
-            Ok(Box::new(gui::TintedAviutl2App::new(cc, handle)))
+        let window = aviutl2_eframe::EframeWindow::new("Tinted AviUtl2", |cc, _| {
+            Ok(Box::new(gui::TintedAviutl2App::new(cc)))
         })?;
         Ok(Self { window })
     }
@@ -29,12 +29,23 @@ impl aviutl2::generic::GenericPlugin for TintedAviutl2 {
     }
 
     fn register(&mut self, registry: &mut aviutl2::generic::HostAppHandle) {
-        if let Ok(handle) = self.window.handle() {
-            registry
-                .register_window_client("Tinted AviUtl2", &handle)
-                .unwrap();
-        }
+        registry.register_menus::<Self>();
         EDIT_HANDLE.init(registry.create_edit_handle());
+    }
+}
+
+#[aviutl2::generic::menus]
+impl TintedAviutl2 {
+    #[config(name = "Tinted AviUtl2")]
+    fn show_config(&self, _hwnd: aviutl2::Win32WindowHandle) -> aviutl2::AnyResult<()> {
+        use aviutl2_eframe::egui::ViewportCommand;
+
+        let ctx = self.window.egui_ctx()?;
+        ctx.send_viewport_cmd(ViewportCommand::Decorations(true));
+        ctx.send_viewport_cmd(ViewportCommand::Visible(true));
+        ctx.send_viewport_cmd(ViewportCommand::Minimized(false));
+        ctx.send_viewport_cmd(ViewportCommand::Focus);
+        Ok(())
     }
 }
 
